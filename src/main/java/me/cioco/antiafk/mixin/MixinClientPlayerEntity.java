@@ -346,7 +346,7 @@ public abstract class MixinClientPlayerEntity {
         }
         if (activeMovementTicks % 50 == 0) {
             targetYaw   = anchorYaw + (RANDOM.nextFloat() - 0.5f) * 60f * AntiAfkConfig.horizontalMultiplier;
-            targetPitch = Mth.clamp(anchorPitch + (RANDOM.nextFloat() - 0.5f) * 30f * AntiAfkConfig.verticalMultiplier, -90f, 90f);
+            targetPitch = Math.clamp(anchorPitch + (RANDOM.nextFloat() - 0.5f) * 30f * AntiAfkConfig.verticalMultiplier, -90f, 90f);
         }
         player.setYRot(Mth.rotLerp(0.03f, player.getYRot(), targetYaw));
         player.setXRot(Mth.lerp(0.03f, player.getXRot(), targetPitch));
@@ -362,7 +362,7 @@ public abstract class MixinClientPlayerEntity {
             nextJitterTick = activeMovementTicks + 2 + RANDOM.nextInt(4);
         }
         player.setYRot(player.getYRot() + jitterYaw);
-        player.setXRot(Mth.clamp(player.getXRot() + jitterPitch, -90f, 90f));
+        player.setXRot(Math.clamp(player.getXRot() + jitterPitch, -90f, 90f));
     }
 
     @Unique

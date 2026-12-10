@@ -20,7 +20,6 @@ public class MixinInGameHud {
     )
     private void renderAfkTimer(
             GuiGraphicsExtractor graphics,
-            DeltaTracker deltaTracker,
             CallbackInfo ci
     ) {
 

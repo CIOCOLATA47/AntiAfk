@@ -179,7 +179,9 @@ public class AntiAfkScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
+
         ctx.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
 
         int cx = width / 2;
@@ -200,17 +202,17 @@ public class AntiAfkScreen extends Screen {
 
         for (AbstractWidget widget : scrollableWidgets) {
             if (widget.getY() + widget.getHeight() > 60 && widget.getY() < height - 70) {
-                widget.visible = true;
-                widget.extractRenderState(ctx, mouseX, mouseY, delta);
+                widget.setVisible(true);
+                widget.extractRenderState(ctx);
             } else {
-                widget.visible = false;
+                widget.setVisible(false);
             }
         }
 
         ctx.disableScissor();
 
-        globalToggleButton.extractRenderState(ctx, mouseX, mouseY, delta);
-        doneButton.extractRenderState(ctx, mouseX, mouseY, delta);
+        globalToggleButton.extractRenderState(ctx);
+        doneButton.extractRenderState(ctx);
 
         drawScrollBar(ctx);
     }
